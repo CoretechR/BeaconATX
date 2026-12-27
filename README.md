@@ -1,4 +1,4 @@
-# BeaconATX - Front LED Controller
+# BeaconATX - Front-Panel LED Controller
 
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg)
 ![Microcontroller](https://img.shields.io/badge/MCU-RP2040-red.svg)
@@ -7,7 +7,7 @@
 
 ## Overview
 
-Custom circuit board, RP2040 firmware and a small web configurator for a PC front-panel power LED.
+I was getting annoyed by my PC's power LED blinking at night, so I came up with this over-engineered solution. Using this hardware and firmware, you can take control of the power LED on your PC, making it light up in whatever pattern and brightness you like. This repository includes a custom circuit board, RP2040 firmware and a small web configurator for the front-panel power LED.
 BeaconATX reads the motherboard power-state signal and drives an LED with passthrough or several animated patterns.
 
 <img src="images/concept.png" width="600">
