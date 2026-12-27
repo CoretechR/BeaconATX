@@ -1,0 +1,7 @@
+#ifndef BEACON_BOARD_CONFIG_H
+#define BEACON_BOARD_CONFIG_H
+
+#define E_POWERSTATE_GPIO 8
+#define A_PWM_LED_GPIO 18
+
+#endif

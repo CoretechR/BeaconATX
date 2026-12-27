@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>BeaconATX</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js?v=4"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span> BeaconATX</div>
+        <div id="connection" class="connection"><span class="dot"></span><span id="connection-text">Connecting</span></div>
+    </header>
+
+    <main>
+        <section class="intro">
+            <div>
+                <p class="eyebrow">FRONT PANEL LED CONTROLLER</p>
+                <h1>Configurator</h1>
+                <p>Choose how your PC's power light behaves in each state.</p>
+            </div>
+            <div class="monitor" aria-live="polite">
+                <div class="monitor-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 2v10M6.3 5.7a8 8 0 1 0 11.4 0"/></svg>
+                </div>
+                <div>
+                    <span class="monitor-label">MOTHERBOARD INPUT</span>
+                    <strong id="power-state">Waiting for device</strong>
+                    <span class="input-status"><span id="input-dot" class="input-dot"></span><span id="input-label">Input unavailable</span></span>
+                </div>
+            </div>
+        </section>
+
+        <div id="storage-warning" class="notice error" role="status" hidden>
+            A settings record was damaged. The last valid settings or defaults were loaded; save to repair storage.
+        </div>
+        <div id="notice" class="notice" role="status" hidden></div>
+
+        <section class="cards" aria-label="LED patterns">
+            <article class="card" data-mode="on">
+                <div class="card-heading">
+                    <div class="mode-icon on-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v10M6.3 5.7a8 8 0 1 0 11.4 0"/></svg></div>
+                    <div><h2>Power on</h2><p>When your PC is running</p></div>
+                    <span class="mode-tag">ON</span>
+                </div>
+                <label for="on-pattern">Pattern</label>
+                <select id="on-pattern" class="pattern">
+                    <option value="0">Passthrough</option>
+                    <option value="1">Solid</option>
+                    <option value="2">Breathing</option>
+                    <option value="3">Triangle</option>
+                    <option value="4">Heartbeat</option>
+                    <option value="5">Candle</option>
+                    <option value="6">Sonar</option>
+                </select>
+                <div class="solid-control" hidden>
+                    <label for="on-solid">Solid state</label>
+                    <select id="on-solid" class="solid">
+                        <option value="1">On</option><option value="0">Off</option>
+                    </select>
+                </div>
+                <div class="slider-heading"><label for="on-brightness">Brightness</label><output class="brightness-value" for="on-brightness">100%</output></div>
+                <input id="on-brightness" class="brightness" type="range" min="0" max="100" step="1" value="100">
+                <div class="wave-heading"><span>WAVEFORM</span><span class="wave-caption"></span></div>
+                <svg class="waveform" viewBox="0 0 400 112" preserveAspectRatio="none" role="img" aria-label="Simplified pattern waveform">
+                    <path class="grid" d="M0 16H400 M0 56H400 M0 96H400 M100 0V112 M200 0V112 M300 0V112"></path>
+                    <path class="wave-fill"></path><path class="wave-line"></path>
+                </svg>
+                <div class="card-footer">
+                    <span class="preview-label">Preview on your LED</span>
+                    <button class="preview-button" type="button" aria-label="Preview power on pattern" disabled>
+                        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+                        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+                        <span>Preview</span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="card" data-mode="standby">
+                <div class="card-heading">
+                    <div class="mode-icon standby-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/></svg></div>
+                    <div><h2>Standby</h2><p>When your PC is sleeping</p></div>
+                    <span class="mode-tag">SLEEP</span>
+                </div>
+                <label for="standby-pattern">Pattern</label>
+                <select id="standby-pattern" class="pattern">
+                    <option value="0">Passthrough</option>
+                    <option value="1">Solid</option>
+                    <option value="2">Breathing</option>
+                    <option value="3">Triangle</option>
+                    <option value="4">Heartbeat</option>
+                    <option value="5">Candle</option>
+                    <option value="6">Sonar</option>
+                </select>
+                <div class="solid-control" hidden>
+                    <label for="standby-solid">Solid state</label>
+                    <select id="standby-solid" class="solid">
+                        <option value="1">On</option><option value="0">Off</option>
+                    </select>
+                </div>
+                <div class="slider-heading"><label for="standby-brightness">Brightness</label><output class="brightness-value" for="standby-brightness">100%</output></div>
+                <input id="standby-brightness" class="brightness" type="range" min="0" max="100" step="1" value="100">
+                <div class="wave-heading"><span>WAVEFORM</span><span class="wave-caption"></span></div>
+                <svg class="waveform" viewBox="0 0 400 112" preserveAspectRatio="none" role="img" aria-label="Simplified pattern waveform">
+                    <path class="grid" d="M0 16H400 M0 56H400 M0 96H400 M100 0V112 M200 0V112 M300 0V112"></path>
+                    <path class="wave-fill"></path><path class="wave-line"></path>
+                </svg>
+                <div class="card-footer">
+                    <span class="preview-label">Preview on your LED</span>
+                    <button class="preview-button" type="button" aria-label="Preview standby pattern" disabled>
+                        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+                        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+                        <span>Preview</span>
+                    </button>
+                </div>
+            </article>
+        </section>
+
+        <section class="save-bar">
+            <div><strong id="save-status">Connecting to device</strong><p>Changes take effect only when saved or previewed.</p></div>
+            <button id="save" class="primary" type="button" disabled>Save settings</button>
+        </section>
+
+        <section class="device-tools">
+            <div><h2>Device</h2><p>Maintenance and firmware updates</p></div>
+            <div class="tool-buttons">
+                <button id="reset" type="button" disabled>Factory reset</button>
+                <button id="bootsel" type="button" disabled>Reboot to BOOTSEL</button>
+            </div>
+        </section>
+        <p class="footnote">BeaconATX - vibe-coded by Maximilian Kern 2026</p>
+    </main>
+</body>
+</html>
